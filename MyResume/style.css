@@ -1,0 +1,220 @@
+:root {
+  --bg: #0d0e1a;
+  --primary: #a78bfa;
+  --accent: #38bdf8;
+  --glass: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --muted: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: #fff;
+  line-height: 1.6;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Reusable Glass Component */
+.glass-card, .stat-box, input, textarea {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  backdrop-filter: blur(10px);
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  padding: 16px 24px;
+  background: rgba(13, 14, 26, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+  margin: 0 auto;
+}
+
+/* Hero Section */
+.hero {
+  text-align: center;
+  padding: 96px 24px 64px;
+}
+
+.avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  object-fit: cover;
+  margin-bottom: 16px;
+}
+
+.hero-name {
+  font-size: 48px;
+  font-family: 'Playfair Display', serif;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  padding: 13px 32px;
+  border-radius: 32px;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 40px;
+}
+
+/* Layout Grids */
+.about-grid, .skills-grid, .contact-grid, .form-row {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  margin-top: 32px;
+}
+
+.section {
+  padding: 64px 0;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+/* Typography Grouping */
+.hero-sub, .about-text p, .tl-desc, .skill-desc, .stat-lbl, .contact-value, .footer {
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.hero-tag, .section-label, .tl-year {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.tag, .badge {
+  background: var(--glass);
+  padding: 3px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  display: inline-block;
+  margin: 3px;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 2px solid var(--primary);
+  padding-left: 24px;
+  margin: 32px 0 0 16px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  background: var(--primary);
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+}
+
+.tl-year {
+  background: rgba(56, 189, 248, 0.1);
+  padding: 3px 10px;
+  border-radius: 16px;
+}
+
+/* Skills Bars */
+.bar-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.bar-row span {
+  min-width: 120px;
+}
+
+.bar-track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 3px;
+}
+
+/* Form & Footer */
+input, textarea {
+  width: 100%;
+  color: #fff;
+  margin-top: 8px;
+  font-family: inherit;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-wrap {
+  max-width: 600px;
+  margin: 32px auto;
+}
+
+.footer {
+  text-align: center;
+  padding: 32px;
+  border-top: 1px solid var(--border);
+  margin-top: 32px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .nav-links { display: none; }
+  .hero-name { font-size: 35px; }
+}
